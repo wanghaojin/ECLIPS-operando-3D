@@ -1,0 +1,17 @@
+# Pretraining of UNet_4 (four BSE channels -> surface normals)
+
+# Data and output folders are given on the command line: --image_dir, --depth_dir, --save_dir, --log_dir
+train_ratio: 0.9  # random 90/10 split of the regions into training and held-out sets
+
+# Training settings (Adam; loss = L1 + (1 - cos) between predicted and AFM normals)
+batch_size: 12
+num_workers: 4
+num_epochs: 500
+learning_rate: 1.0e-5
+
+# Logging: loss curves in <log_dir>/<timestamp>_log/tensorboard
+log_interval: 10  # Log to tensorboard every N iterations
+
+# Device settings
+device: 'cuda'  # 'cuda' or 'cpu'
+seed: 42

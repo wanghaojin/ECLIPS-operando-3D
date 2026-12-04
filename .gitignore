@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Model weights (release v1.0.0), data (Zenodo) and run outputs are kept outside the repository (README: Model weights, Data)
+*.pth
+*.pt
+*.ckpt
+*.npy
+*.npz
+*.h5
+sem_recon/assets/*
+!sem_recon/assets/README.md
+outputs/
+runs/
+logs/
+checkpoints/
+
+# OS and editors
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

@@ -1,0 +1,49 @@
+# Closed-loop reconstruction (sem_recon): the pretrained network is adapted to each field of view through the frozen
+# forward model (VSA or VFT intensity + BSE calibration). Paths starting with assets/ refer to the weight folder
+# (sem_recon/assets, or --assets_dir). The input and output folders are given on the command line:
+#   python scripts/run_pipeline.py --config <this file> --data_dir <input folder> --output_dir <output folder> ...
+# Input channels: channel a (file {id}-{a}) is the detector quadrant at azimuth 215.72 deg + a (normal-map frame).
+# Forward model: VSA-only intensity (pipeline_vft.yaml: full VFT with occlusion).
+
+pretrain:
+  init_ckpt: assets/pretrain/best_model.pth
+  clip_sem: [0, 255]           # input grey levels are clipped to this range
+  image_size: 512              # the four channels are resized to image_size x image_size (bilinear)
+  adapt:
+    epochs: 50                 # full-field Adam updates; the state with the lowest loss is kept
+    lr: 1.0e-5
+    save_every_k_epochs: 10    # loss-curve update interval
+    common_offset_sigma_px: 16 # brightness common to all four quadrants and smooth on this scale (composition /
+                               # crystal-orientation contrast) is taken from the measurement at every step
+                               # (lib/pipeline/feedback.py)
+
+vft:
+  intensity_mode: vsa_only     # vsa_only: intensity = n . v_a (VSA-integrated direction vector); vft: VFT with occlusion
+  ckpt: assets/vft/transformer.pth
+  vsa: assets/vft/vsa.npy
+  azimuths: [0, 90, 180, 270]
+  detector_azimuth_deg:        # detector azimuth of each channel (normal-map frame, x = column, y = row): exact
+    0: 215.72                  # four-fold detector, 215.72 deg + label, as in the simulated input of the BSE
+    90: 305.72                 # calibration (make_sem_simulation.py)
+    180: 35.72
+    270: 125.72
+  phi_num: 100                 # emission-direction grid (phi_num x phi_num)
+  vf_size: 65                  # vision field of the VFT (as in its training)
+  pad: 32
+  chunk_pixels: 2048           # pixels per VFT network call (intensity_mode vft); speed/memory only, same values
+  intensity_outlier_clip:      # each rendered intensity map is clipped to its p1-p99 range before the calibration
+    lo_percentile: 1.0
+    hi_percentile: 99.0
+  canvas_expand:               # the channels are reflect-padded to compute_size (aligned to 608 for UNet_4); the
+    compute_size: 600          # results are centre-cropped back to output_size
+    output_size: 512
+    pad_mode: reflect
+  device: cuda
+
+bse_calib:
+  ckpt_dir: assets/bse_calib   # best_model_{0,90,180,270}.pth
+  ckpt_angle_map:              # input channel -> BSE checkpoint; checkpoint a was trained on channel a
+    0: 0
+    90: 90
+    180: 180
+    270: 270

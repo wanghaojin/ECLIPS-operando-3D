@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the article below."
+title: "ECLIPS: physics-embedded deep learning for operando three-dimensional imaging of surface dynamics"
+version: 1.0.0
+date-released: 2026-12-04
+license: MIT
+repository-code: "https://github.com/wanghaojin/ECLIPS-operando-3D"
+authors:
+  - family-names: Wang
+    given-names: Hao-Jin
+    affiliation: "ShanghaiTech University"
+keywords:
+  - scanning electron microscopy
+  - backscattered electrons
+  - three-dimensional surface reconstruction
+  - physics-embedded deep learning
+  - operando imaging
+preferred-citation:
+  type: article
+  title: "Physics-embedded deep learning enables operando three-dimensional imaging of surface dynamics"
+  year: 2026
+  authors:
+    - family-names: Wang
+      given-names: Hao-Jin
+    - family-names: Shen
+      given-names: Liqun
+    - family-names: Zhao
+      given-names: Honglong
+    - family-names: Tian
+      given-names: Xin-Ning
+    - family-names: Lei
+      given-names: Lei
+    - family-names: Moldovan
+      given-names: Grigore
+    - family-names: Willinger
+      given-names: Marc-Georg
+    - family-names: Wang
+      given-names: Zhu-Jun
